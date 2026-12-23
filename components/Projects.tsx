@@ -3,111 +3,123 @@ import Reveal from "./Reveal";
 const projects = [
   {
     num: "01",
-    title: "ShareWear — Web Application",
-    year: "2024",
-    desc: "A sustainable clothing and food donation platform enabling users to share, exchange, or donate clothing within a community. Features secure user authentication, clothing upload & browsing, and item request workflows.",
+    category: "DATA ANALYTICS",
+    title: "FleetSense — NYC Taxi Analytics",
+    year: "2026",
+    desc: "An analytics dashboard built around NYC Yellow Taxi trip records. It explores demand patterns, revenue, pickup zones, borough-level activity, and hourly trends to make a large trip dataset easier to understand.",
     highlights: [
-      "Secure user authentication system",
-      "Clothing upload, browse & request flow",
-      "Focused on reducing fast-fashion waste",
-      "Scalable community-sharing architecture",
+      "Processed and queried large trip datasets with DuckDB",
+      "Built data analysis workflows with Python and Pandas",
+      "Explored pickup-zone, borough, revenue, and time-based patterns",
+      "Created an interactive dashboard with Streamlit and Plotly",
     ],
-    tags: ["HTML", "CSS", "JavaScript", "Python", "MongoDB", "Git"],
-    link: "https://github.com/22r01a6248/micro",
-    linkLabel: "View on GitHub",
+    tags: ["Python", "DuckDB", "Pandas", "Streamlit", "Plotly"],
+    link: "https://github.com/muppirisettyraviteja/fleet_sense",
+    linkLabel: "VIEW PROJECT",
+    featured: true,
+  },
+  {
+    num: "02",
+    category: "MACHINE LEARNING",
+    title: "Credit Card Approval Prediction",
+    year: "2026",
+    desc: "A classification project exploring credit card approval outcomes, with attention to preprocessing, class imbalance, model comparison, and evaluation beyond accuracy.",
+    highlights: [
+      "Prepared features for classification workflows",
+      "Compared machine learning classification approaches",
+      "Evaluated precision, recall, F1-score, and confusion matrices",
+    ],
+    tags: ["Python", "Pandas", "Scikit-learn", "Classification"],
+    link: "https://github.com/muppirisettyraviteja/Credit-Card-Approval",
+    linkLabel: "VIEW PROJECT",
+  },
+  {
+    num: "03",
+    category: "NLP / TEXT ANALYTICS",
+    title: "Movie Verdict — Review Sentiment Analysis",
+    year: "2026",
+    desc: "A movie-review sentiment analysis application that uses natural language processing to classify review sentiment and presents predictions through a Streamlit interface.",
+    highlights: [
+      "Applied text preprocessing and TF-IDF feature extraction",
+      "Trained a Logistic Regression classification model",
+      "Built an interactive Streamlit application",
+    ],
+    tags: ["Python", "NLP", "TF-IDF", "Logistic Regression", "Streamlit"],
+    link: "https://github.com/muppirisettyraviteja/Movie-Verdict",
+    linkLabel: "VIEW PROJECT",
+  },
+  {
+    num: "04",
+    category: "COMPUTER VISION",
+    title: "Image Classification Project",
+    year: "2026",
+    desc: "A Python machine learning project exploring image classification and model-based prediction using Scikit-learn.",
+    highlights: [
+      "Worked with image data and a machine learning workflow",
+      "Explored feature preparation and model prediction",
+    ],
+    tags: ["Python", "Scikit-learn", "Machine Learning"],
+    link: "https://github.com/muppirisettyraviteja/Image-Project",
+    linkLabel: "VIEW PROJECT",
+  },
+  {
+    num: "05",
+    category: "WEB APPLICATION",
+    title: "ShareWear — Community Donation Platform",
+    year: "2025",
+    desc: "A community-focused platform for sharing and donating clothing, with user authentication, item browsing, and request workflows.",
+    highlights: [
+      "Implemented item upload, browsing, and request flows",
+      "Worked with server-side application logic and MongoDB",
+    ],
+    tags: ["JavaScript", "Node.js", "Express", "MongoDB"],
+    link: "https://github.com/muppirisettyraviteja/micro",
+    linkLabel: "VIEW PROJECT",
   },
 ];
 
 export default function Projects() {
   return (
     <section id="projects" className="py-28 px-6 md:px-12 border-t border-line">
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <Reveal>
-          <div className="flex justify-between items-end mb-14 pb-6 border-b border-line">
+          <div className="flex flex-col md:flex-row md:justify-between md:items-end gap-5 mb-14 pb-7 border-b border-line">
             <div>
-              <h2 className="text-3xl md:text-5xl font-light tracking-tight">
-                Projects
-              </h2>
-              <p className="font-mono text-xs text-muted tracking-wider mt-2">
-                Building real solutions as a student developer
-              </p>
+              <p className="font-mono text-[10px] tracking-[0.22em] text-accent mb-4">03 / SELECTED WORK</p>
+              <h2 className="text-3xl md:text-5xl font-light tracking-tight">Projects & experiments</h2>
+              <p className="font-mono text-xs text-muted tracking-wider mt-3">A selection of data, machine learning, and software projects.</p>
             </div>
-            <p className="font-mono text-xs tracking-widest text-muted hidden md:block">
-              2022 — 2026
-            </p>
+            <a href="https://github.com/muppirisettyraviteja?tab=repositories" target="_blank" rel="noopener noreferrer" className="font-mono text-xs tracking-widest text-accent border-b border-accent pb-1 w-fit">ALL REPOSITORIES ↗</a>
           </div>
         </Reveal>
 
-        <div className="flex flex-col gap-0">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {projects.map((p, i) => (
-            <Reveal key={p.num} delay={i * 80}>
-              <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-6 md:gap-12 items-start py-10 border-b border-line">
-                <span className="font-mono text-xs text-muted tracking-wider pt-1">
-                  {p.num}
-                </span>
-                <div>
-                  <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2 mb-4">
-                    <h3 className="text-2xl md:text-3xl font-light tracking-tight">
-                      {p.title}
-                    </h3>
-                    <span className="font-mono text-xs text-muted tracking-wider shrink-0">
-                      {p.year}
-                    </span>
-                  </div>
-                  <p className="text-sm text-[#444] leading-relaxed max-w-2xl mb-5">
-                    {p.desc}
-                  </p>
-                  {/* Highlights */}
-                  <ul className="flex flex-col gap-1.5 mb-6">
-                    {p.highlights.map((h) => (
-                      <li key={h} className="flex items-start gap-2 text-sm text-muted">
-                        <span className="font-mono text-xs mt-0.5 text-fg">—</span>
-                        {h}
-                      </li>
-                    ))}
-                  </ul>
-                  {/* Tags */}
-                  <div className="flex gap-2 flex-wrap mb-6">
-                    {p.tags.map((t) => (
-                      <span
-                        key={t}
-                        className="font-mono text-xs tracking-wider px-2.5 py-1 bg-tag-bg text-muted rounded-sm"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                  {/* Link */}
-                  <a
-                    href={p.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 font-mono text-xs tracking-widest text-fg border border-fg px-5 py-2.5 hover:bg-fg hover:text-bg transition-all duration-200"
-                  >
-                    {p.linkLabel} ↗
-                  </a>
+            <Reveal key={p.num} delay={i * 60}>
+              <article className={`h-full rounded-2xl border border-line bg-panel p-6 md:p-8 flex flex-col transition-all duration-300 hover:border-accent/60 hover:-translate-y-1 ${p.featured ? "lg:col-span-2" : ""}`}>
+                <div className="flex items-center justify-between gap-3 mb-7">
+                  <span className="font-mono text-[10px] tracking-[0.18em] text-accent">{p.category}</span>
+                  <span className="font-mono text-xs text-muted">{p.num} / {p.year}</span>
                 </div>
-              </div>
+                <h3 className="text-2xl md:text-3xl font-light tracking-tight mb-4">{p.title}</h3>
+                <p className="text-sm text-muted leading-relaxed max-w-3xl mb-6">{p.desc}</p>
+                <ul className="flex flex-col gap-2 mb-7">
+                  {p.highlights.map((h) => (
+                    <li key={h} className="flex items-start gap-3 text-sm text-muted">
+                      <span className="text-accent font-mono">↳</span>{h}
+                    </li>
+                  ))}
+                </ul>
+                <div className="flex flex-wrap gap-2 mb-8 mt-auto">
+                  {p.tags.map((tag) => <span key={tag} className="rounded-full border border-line px-3 py-1.5 text-[11px] text-muted">{tag}</span>)}
+                </div>
+                <a href={p.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-mono text-xs tracking-widest text-accent border-b border-accent/50 pb-2 w-fit hover:border-accent">
+                  {p.linkLabel} ↗
+                </a>
+              </article>
             </Reveal>
           ))}
         </div>
-
-        {/* More projects coming soon */}
-        <Reveal delay={100}>
-          <div className="mt-10 py-10 border border-dashed border-line flex items-center justify-center">
-            <p className="font-mono text-xs tracking-widest text-muted text-center">
-              More projects in progress — check{" "}
-              <a
-                href="https://github.com/22r01a6248"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-fg border-b border-line hover:border-fg transition-colors"
-              >
-                GitHub ↗
-              </a>
-            </p>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

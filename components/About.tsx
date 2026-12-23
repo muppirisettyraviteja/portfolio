@@ -1,104 +1,64 @@
 import Reveal from "./Reveal";
 
 export default function About() {
-  const education = [
-    {
-      degree: "B.Tech — Computer Science & Cyber Security",
-      institution: "CMR Institute of Technology, Hyderabad",
-      year: "2022 – 2026",
-      score: "CGPA: 7.82 / 10",
-    },
-    {
-      degree: "Intermediate (12th Standard)",
-      institution: "Sri Chaitanya Junior Kalasa, Hyderabad",
-      year: "2022",
-      score: "65%",
-    },
-    {
-      degree: "Secondary School (10th Standard)",
-      institution: "Sri Chaitanya, Hyderabad",
-      year: "2020",
-      score: "95%",
-    },
-  ];
-
   return (
     <section id="about" className="py-28 px-6 md:px-12 border-t border-line">
-      <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-10 md:gap-24 items-start">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-[0.7fr_2fr] gap-10 md:gap-24 items-start">
         <div className="font-mono text-xs tracking-widest text-muted uppercase md:sticky md:top-24">
-          <span className="block text-line mb-2">01</span>
-          About
+          <span className="block text-accent mb-2">01 / PROFILE</span>
+          About me
         </div>
         <Reveal>
           <h2 className="text-3xl md:text-5xl font-light tracking-tight leading-tight mb-8">
-            Building solutions,
+            Curious about data.
             <br />
-            one line at a time.
+            <em className="text-accent">Focused on impact.</em>
           </h2>
-          <p className="text-[#444] text-base leading-relaxed mb-6">
-            I&apos;m Ravi Teja, a final-year B.Tech student in Computer Science and
-            Cyber Security at CMR Institute of Technology, Hyderabad (2022–2026).
-            I&apos;m passionate about coding, problem-solving, and creating practical
-            tech solutions that make a real difference.
+          <p className="text-muted text-base leading-relaxed mb-6">
+            I&apos;m Ravi Teja, a Computer Science graduate from CMR Institute of
+            Technology, Hyderabad, with a strong interest in data analytics,
+            data science, and machine learning. I enjoy exploring datasets,
+            finding patterns, and communicating results through clear
+            visualisations and practical applications.
           </p>
-          <p className="text-[#444] text-base leading-relaxed mb-10">
-            Skilled in Java, Python, and JavaScript, I enjoy exploring new
-            technologies — from full-stack web development to cybersecurity
-            fundamentals like Zero Trust, cloud security, and network analysis.
-            I&apos;m actively looking for opportunities to apply my skills and grow as
-            a developer.
+          <p className="text-muted text-base leading-relaxed mb-10">
+            My work brings together Python, SQL, data cleaning, exploratory data
+            analysis, visualisation, and machine learning. I&apos;m especially
+            interested in building end-to-end projects that connect technical
+            analysis with real-world questions.
           </p>
 
-          {/* Education timeline */}
-          <div className="border-t border-line pt-8">
-            <p className="font-mono text-xs tracking-widest text-muted uppercase mb-6">
-              Education
+          <div className="rounded-2xl border border-line bg-panel p-6 md:p-8 mb-10">
+            <p className="font-mono text-[10px] tracking-[0.22em] text-accent uppercase mb-5">Experience</p>
+            <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-2 mb-3">
+              <div>
+                <h3 className="text-xl text-fg">Data Science Intern</h3>
+                <p className="text-sm text-muted mt-1">Innomatics Research Labs</p>
+              </div>
+              <span className="font-mono text-xs text-muted border border-line rounded-full px-3 py-1.5 w-fit">Internship</span>
+            </div>
+            <p className="text-sm text-muted leading-relaxed">
+              Building practical experience in data science through Python-based
+              analysis, working with datasets, and applying machine learning
+              concepts in project-oriented learning.
             </p>
-            <div className="flex flex-col gap-6">
-              {education.map((e) => (
-                <div
-                  key={e.degree}
-                  className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-1 pb-6 border-b border-line last:border-b-0 last:pb-0"
-                >
-                  <div>
-                    <p className="text-base font-light text-fg mb-0.5">{e.degree}</p>
-                    <p className="text-sm text-muted">{e.institution}</p>
-                  </div>
-                  <div className="text-left md:text-right">
-                    <p className="font-mono text-xs text-muted tracking-wider">{e.year}</p>
-                    <p className="font-mono text-xs text-fg tracking-wider mt-1">{e.score}</p>
-                  </div>
-                </div>
-              ))}
+          </div>
+
+          <div className="border-t border-line pt-8">
+            <p className="font-mono text-[10px] tracking-[0.22em] text-accent uppercase mb-6">Education</p>
+            <div className="flex flex-col md:flex-row md:justify-between gap-2">
+              <div>
+                <p className="text-base text-fg">B.Tech — Computer Science and Engineering</p>
+                <p className="text-sm text-muted mt-1">CMR Institute of Technology, Hyderabad</p>
+              </div>
+              <p className="font-mono text-xs text-muted">2022 — 2026</p>
             </div>
           </div>
 
-          {/* External links */}
           <div className="flex flex-wrap gap-6 font-mono text-xs tracking-wider mt-10">
-            <a
-              href="https://github.com/22r01a6248"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-fg border-b border-line pb-0.5 hover:border-fg transition-colors duration-200"
-            >
-              GitHub ↗
-            </a>
-            <a
-              href="https://linkedin.com/in/ravi-teja-muppirisetty-2852362a4/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-fg border-b border-line pb-0.5 hover:border-fg transition-colors duration-200"
-            >
-              LinkedIn ↗
-            </a>
-            <a
-              href="https://ravi-summit-showcase.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-fg border-b border-line pb-0.5 hover:border-fg transition-colors duration-200"
-            >
-              Portfolio Site ↗
-            </a>
+            <a href="https://github.com/muppirisettyraviteja" target="_blank" rel="noopener noreferrer" className="text-fg border-b border-line pb-1 hover:text-accent hover:border-accent transition-colors">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/ravitejamuppirisetty/" target="_blank" rel="noopener noreferrer" className="text-fg border-b border-line pb-1 hover:text-accent hover:border-accent transition-colors">LinkedIn ↗</a>
+            <a href="https://ravi-portfolio-cyberedition.vercel.app/" target="_blank" rel="noopener noreferrer" className="text-fg border-b border-line pb-1 hover:text-accent hover:border-accent transition-colors">Live Portfolio ↗</a>
           </div>
         </Reveal>
       </div>
