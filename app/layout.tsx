@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     title: "Ravi Teja Muppirisetty | Data Analytics & Data Science",
     description:
       "Data Science Intern · Python · SQL · Machine Learning · Data Analytics",
-    url: "https://portfolio-22r01a6248s-projects.vercel.app/",
+    url: "https://ravi-portfolio-cyberedition.vercel.app/",
   },
 };
 
