@@ -4,41 +4,39 @@ import { useEffect, useRef } from "react";
 export default function Cursor() {
   const cursorRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
-  const pos = useRef({ x: 0, y: 0 });
-  const ring = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
-    const onMove = (e: MouseEvent) => {
-      pos.current = { x: e.clientX, y: e.clientY };
-      if (cursorRef.current) {
-        cursorRef.current.style.left = e.clientX + "px";
-        cursorRef.current.style.top = e.clientY + "px";
-      }
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const cursor = cursorRef.current;
+    const ring = ringRef.current;
+    if (!cursor || !ring) return;
+    let x = 0, y = 0, ringX = 0, ringY = 0, frame = 0;
+    const onMove = (event: MouseEvent) => {
+      x = event.clientX; y = event.clientY;
+      cursor.style.left = x + "px"; cursor.style.top = y + "px";
+    };
+    const onOver = (event: MouseEvent) => {
+      if ((event.target as HTMLElement).closest("a, button")) ring.classList.add("hovered");
+    };
+    const onOut = (event: MouseEvent) => {
+      if ((event.target as HTMLElement).closest("a, button")) ring.classList.remove("hovered");
     };
     const animate = () => {
-      ring.current.x += (pos.current.x - ring.current.x) * 0.12;
-      ring.current.y += (pos.current.y - ring.current.y) * 0.12;
-      if (ringRef.current) {
-        ringRef.current.style.left = ring.current.x + "px";
-        ringRef.current.style.top = ring.current.y + "px";
-      }
-      requestAnimationFrame(animate);
+      ringX += (x - ringX) * .14; ringY += (y - ringY) * .14;
+      ring.style.left = ringX + "px"; ring.style.top = ringY + "px";
+      frame = requestAnimationFrame(animate);
     };
-    const onEnter = () => ringRef.current?.classList.add("hovered");
-    const onLeave = () => ringRef.current?.classList.remove("hovered");
     document.addEventListener("mousemove", onMove);
-    document.querySelectorAll("a, button").forEach((el) => {
-      el.addEventListener("mouseenter", onEnter);
-      el.addEventListener("mouseleave", onLeave);
-    });
-    animate();
-    return () => document.removeEventListener("mousemove", onMove);
+    document.addEventListener("mouseover", onOver);
+    document.addEventListener("mouseout", onOut);
+    frame = requestAnimationFrame(animate);
+    return () => {
+      document.removeEventListener("mousemove", onMove);
+      document.removeEventListener("mouseover", onOver);
+      document.removeEventListener("mouseout", onOut);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
-  return (
-    <>
-      <div ref={cursorRef} className="cursor hidden md:block" />
-      <div ref={ringRef} className="cursor-ring hidden md:block" />
-    </>
-  );
+  return <><div ref={cursorRef} className="cursor hidden md:block" /><div ref={ringRef} className="cursor-ring hidden md:block" /></>;
 }

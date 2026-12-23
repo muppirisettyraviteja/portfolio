@@ -1,71 +1,58 @@
 export default function Hero() {
   return (
-    <section id="hero" className="min-h-screen flex items-center px-6 md:px-12 relative">
-      <div className="max-w-6xl mx-auto w-full grid grid-cols-1 md:grid-cols-[1.2fr_0.8fr] gap-12 md:gap-20 items-center pt-24">
+    <section id="hero" className="relative min-h-[92vh] px-6 md:px-12 pt-32 pb-20 flex items-center">
+      <div className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-[1.35fr_.65fr] gap-14 items-end">
         <div>
-          <p className="hero-label font-mono text-xs tracking-[0.25em] text-accent uppercase mb-7">
-            DATA SCIENCE INTERN · INNOMATICS RESEARCH LABS
+          <p className="hero-intro font-mono text-[10px] md:text-xs tracking-[.22em] uppercase text-accent mb-8 flex items-center gap-3">
+            <span className="w-8 h-px bg-accent" /> Data Science Intern · Innomatics Research Labs
           </p>
-          <h1 className="hero-h1 text-5xl md:text-7xl font-light tracking-tight leading-[1.05] mb-7">
-            Ravi Teja
-            <br />
-            <em className="text-accent">Muppirisetty.</em>
+          <h1 className="hero-title font-editorial text-[clamp(4rem,10vw,8.8rem)] leading-[.94] tracking-[-.055em] mb-9">
+            Ravi Teja<br /><em className="text-accent font-medium">Muppirisetty.</em>
           </h1>
-          <p className="hero-desc text-base md:text-lg text-muted max-w-xl leading-relaxed mb-9">
-            I turn raw data into clear insights and practical machine learning
-            solutions. Working across Python, SQL, analytics, and model building.
+          <p className="hero-copy max-w-2xl text-lg md:text-xl leading-[1.75] text-muted font-light">
+            I work at the intersection of data, analysis and technology — turning complex datasets into useful insights and practical machine learning solutions.
           </p>
-          <div className="hero-cta flex flex-wrap gap-3 items-center">
-            <a href="#projects" className="font-mono text-xs tracking-widest px-6 py-3 bg-accent text-[#07100e] border border-accent hover:bg-transparent hover:text-accent transition-all duration-200">
-              EXPLORE PROJECTS
+          <div className="hero-actions flex flex-wrap items-center gap-x-8 gap-y-5 mt-10">
+            <a href="#projects" className="inline-flex items-center gap-4 bg-fg text-bg px-6 py-4 text-xs font-mono tracking-[.12em] hover:bg-accent transition-colors duration-300">
+              EXPLORE MY WORK <span aria-hidden="true">↗</span>
             </a>
-            <a href="#contact" className="font-mono text-xs tracking-widest px-6 py-3 bg-transparent text-fg border border-line hover:border-accent hover:text-accent transition-all duration-200">
-              GET IN TOUCH
-            </a>
-            <a href="https://github.com/muppirisettyraviteja" target="_blank" rel="noopener noreferrer" className="font-mono text-xs tracking-widest text-muted border-b border-line pb-1 hover:text-accent hover:border-accent transition-all duration-200">
-              GITHUB ↗
-            </a>
+            <a href="#contact" className="text-link text-sm text-fg">Get in touch</a>
+            <a href="https://github.com/muppirisettyraviteja" target="_blank" rel="noopener noreferrer" className="text-link text-sm text-muted">GitHub ↗</a>
           </div>
-          <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3 text-xs font-mono tracking-wider text-muted">
-            <span><span className="text-accent">●</span> Hyderabad, India</span>
-            <span>OPEN TO DATA & PYTHON ROLES</span>
+          <div className="mt-16 pt-6 border-t border-line flex flex-wrap gap-x-10 gap-y-3 text-[10px] font-mono tracking-[.12em] uppercase text-muted">
+            <span>Based in Hyderabad, India</span>
+            <span>Open to data & Python roles</span>
           </div>
         </div>
 
-        <div className="hero-right">
-          <div className="rounded-2xl border border-line bg-panel p-6 md:p-8">
-            <div className="flex items-center justify-between mb-8">
-              <span className="font-mono text-xs tracking-widest text-muted">PROFILE / 2026</span>
-              <span className="w-2 h-2 rounded-full bg-accent shadow-[0_0_12px_#65e6b4]" />
+        <aside className="hero-aside lg:pb-3">
+          <div className="border-t border-fg pt-5">
+            <div className="flex justify-between items-start mb-12">
+              <span className="font-mono text-[10px] tracking-[.18em] uppercase text-muted">A little about my work</span>
+              <span className="font-editorial italic text-3xl text-accent">01—04</span>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-7">
               {[
-                { num: "01", label: "Data Science Internship" },
-                { num: "04+", label: "Featured Projects" },
-                { num: "Python", label: "Primary Language" },
-                { num: "SQL", label: "Data Querying" },
-              ].map((item) => (
-                <div key={item.label} className="min-h-32 rounded-xl border border-line p-5 flex flex-col justify-between">
-                  <span className="font-mono text-2xl md:text-3xl text-accent">{item.num}</span>
-                  <span className="text-xs leading-relaxed text-muted">{item.label}</span>
+                ["01", "Data analytics", "Finding patterns and communicating what matters."],
+                ["02", "Machine learning", "Building and evaluating practical models."],
+                ["03", "Python & SQL", "Working from raw data to useful outputs."],
+              ].map(([n, title, desc]) => (
+                <div key={n} className="grid grid-cols-[34px_1fr] gap-3 group">
+                  <span className="font-mono text-[10px] text-accent pt-1">{n}</span>
+                  <div className="border-b border-line pb-5">
+                    <h2 className="font-editorial text-2xl mb-1 group-hover:text-accent transition-colors">{title}</h2>
+                    <p className="text-sm text-muted leading-relaxed">{desc}</p>
+                  </div>
                 </div>
               ))}
             </div>
-            <div className="mt-6 pt-5 border-t border-line">
-              <p className="font-mono text-[10px] tracking-[0.2em] text-muted mb-3">CURRENT TOOLKIT</p>
-              <div className="flex flex-wrap gap-2">
-                {["Python", "SQL", "Pandas", "Scikit-learn", "Power BI"].map((skill) => (
-                  <span key={skill} className="rounded-full border border-line px-3 py-1.5 text-xs text-fg">{skill}</span>
-                ))}
-              </div>
-            </div>
           </div>
-        </div>
+          <a href="#about" className="scroll-cue mt-10 inline-flex items-center gap-3 font-mono text-[10px] tracking-[.16em] text-muted uppercase">
+            Scroll to discover <span className="text-accent text-lg">↓</span>
+          </a>
+        </aside>
       </div>
-      <div className="hero-scroll absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3">
-        <div className="scroll-line" />
-        <span className="font-mono text-[10px] tracking-widest text-muted uppercase">SCROLL TO EXPLORE</span>
-      </div>
+      <span className="absolute top-28 right-8 md:right-12 hidden md:block font-editorial italic text-sm text-muted [writing-mode:vertical-rl]">Portfolio / 2026</span>
     </section>
   );
 }

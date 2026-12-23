@@ -9,13 +9,13 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bg: "#080d0c",
-        fg: "#e8efec",
-        muted: "#91a29c",
-        line: "#263632",
-        "tag-bg": "#14201c",
-        accent: "#65e6b4",
-        panel: "#101917",
+        bg: "#f7f5f0",
+        fg: "#24231f",
+        muted: "#77736b",
+        line: "#dedbd3",
+        accent: "#b85e43",
+        panel: "#fffefa",
+        "soft-accent": "#ead0c5",
       },
     },
   },
