@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Ravi Teja Muppirisetty — Developer Portfolio",
+  title: "Ravi Teja Muppirisetty | Data Analytics & Data Science",
   description:
-    "B.Tech CS & Cyber Security student at CMR Institute of Technology. Skilled in Python and Cybersecurity.",
+    "Data Science Intern at Innomatics Research Labs. Computer Science graduate building practical data analytics, machine learning, and Python projects.",
   openGraph: {
-    title: "Ravi Teja Muppirisetty — Developer Portfolio",
-    description: "B.Tech CS & Cyber Security |  Python  · Cybersecurity",
-    url: "https://ravi-summit-showcase.vercel.app/",
+    title: "Ravi Teja Muppirisetty | Data Analytics & Data Science",
+    description:
+      "Data Science Intern · Python · SQL · Machine Learning · Data Analytics",
+    url: "https://portfolio-22r01a6248s-projects.vercel.app/",
   },
 };
 
